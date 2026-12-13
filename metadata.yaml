@@ -3,7 +3,7 @@ display_name: 人格中心
 desc: 可视化管理人格：为每个机器人独立绑定人格、在线编辑人格文本，支持按会话覆盖
 version: 1.0.0
 author: misaka
-repo: ""
+repo: https://github.com/ryuga-zero/astrbot_plugin_persona_hub
 views:
   - name: persona-hub
     target: plugin_page
