@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import shutil
 import time
 import uuid
 
@@ -12,11 +13,22 @@ from astrbot.core import sp
 from astrbot.core.config.astrbot_config import ASTRBOT_CONFIG_PATH
 from astrbot.core.config_bindings import BINDING_KEY
 from astrbot.core.session_overrides import get_overrides, update_overrides
-from astrbot.core.utils.astrbot_path import get_astrbot_config_path
+from astrbot.core.utils.astrbot_path import (
+    get_astrbot_config_path,
+    get_astrbot_plugin_data_path,
+)
 
 PLUGIN_NAME = "astrbot_plugin_persona_hub"
 PERSONA_PATH = "agent.config.persona.persona_id"
-STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
+STATE_DIR = os.path.join(get_astrbot_plugin_data_path(), PLUGIN_NAME)
+os.makedirs(STATE_DIR, exist_ok=True)
+STATE_FILE = os.path.join(STATE_DIR, "state.json")
+_LEGACY_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
+if not os.path.exists(STATE_FILE) and os.path.exists(_LEGACY_STATE):
+    try:
+        shutil.move(_LEGACY_STATE, STATE_FILE)
+    except Exception:
+        pass
 
 
 def _load_state() -> dict:
@@ -56,7 +68,7 @@ def _persona_from_conf(cfg) -> str | None:
         return None
 
 
-@register(PLUGIN_NAME, "misaka", "人格中心：按机器人独立绑定与编辑人格", "1.0.0")
+@register(PLUGIN_NAME, "ryuga", "人格中心：按机器人独立绑定与编辑人格", "1.0.1")
 class PersonaHub(Star):
     def __init__(self, context: Context):
         super().__init__(context)

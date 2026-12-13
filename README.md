@@ -1,4 +1,4 @@
-# 人格中心（astrbot_plugin_persona_hub）
+﻿# 人格中心（astrbot_plugin_persona_hub）
 
 AstrBot 的可视化人格管理中心：**把人格从配置档案里解耦出来**，让每个机器人可以独立选择/编辑自己的人格，同时保留对配置档案的完整编辑能力。
 
@@ -79,6 +79,10 @@ astrbot_plugin_persona_hub/
       └─ icon.svg
 ```
 
+## 数据存储
+
+- 插件运行状态（平台→档案/人格绑定）保存在 data/plugin_data/astrbot_plugin_persona_hub/state.json`n- 不会写入插件自身目录，也不会上传到任何外部服务
+
 ## 依赖
 
 - AstrBot 4.30.x
@@ -93,3 +97,4 @@ astrbot_plugin_persona_hub/
 ## License
 
 MIT
+
