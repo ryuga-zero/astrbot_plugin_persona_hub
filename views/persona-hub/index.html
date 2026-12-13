@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人格中心</title>
+    <link rel="stylesheet" href="./style.css?v=230" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">✦</span>
+          <div>
+            <h1>人格中心</h1>
+            <p>人格独立管理，配置档案就地编辑</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="status" class="status">加载中…</span>
+          <button id="refresh" class="btn ghost">刷新</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel bots">
+          <div class="panel-head">
+            <h2>机器人</h2>
+            <span id="bot-count" class="pill"></span>
+          </div>
+          <div id="bot-list" class="bot-list"></div>
+
+          <div class="panel-head chats-head">
+            <h2>会话</h2>
+            <span id="chat-count" class="pill"></span>
+          </div>
+          <div id="chat-list" class="chat-list"></div>
+        </section>
+
+        <section class="panel library">
+          <div class="panel-head">
+            <h2>人格库</h2>
+            <button id="new-persona" class="btn small">＋ 新建</button>
+          </div>
+          <input id="search" class="search" placeholder="搜索人格…" />
+          <div id="persona-list" class="persona-list"></div>
+        </section>
+
+        <section class="panel editor">
+          <div class="panel-head">
+            <h2 id="editor-title">编辑人格</h2>
+            <span id="char-count" class="pill"></span>
+          </div>
+          <div class="editor-meta">
+            <label>
+              <span>人格 ID</span>
+              <input id="persona-id" class="input" readonly />
+            </label>
+            <div class="bindings">
+              <div class="binding">
+                <span>当前机器人</span>
+                <strong id="current-bot">未选择</strong>
+              </div>
+              <div class="binding">
+                <span>当前会话</span>
+                <strong id="current-chat">未选择</strong>
+              </div>
+            </div>
+          </div>
+          <textarea id="prompt" class="prompt" spellcheck="false"
+            placeholder="选择左侧人格，或点击「新建」开始编辑…"></textarea>
+          <div class="actions">
+            <button id="save" class="btn primary">保存人格文本</button>
+            <button id="apply-platform" class="btn">绑定到机器人</button>
+            <button id="apply-chat" class="btn">绑定到当前会话</button>
+            <button id="delete" class="btn danger">删除</button>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel config-panel">
+        <div class="panel-head">
+          <h2>配置文件</h2>
+          <span id="profile-status" class="pill"></span>
+        </div>
+        <div class="profile-row">
+          <label>
+            <span>配置档案</span>
+            <select id="profile-select" class="input"></select>
+          </label>
+          <button id="apply-profile" class="btn small">档案→机器人</button>
+          <button id="apply-profile-chat" class="btn small">档案→会话</button>
+          <span class="spacer"></span>
+          <button id="load-profile" class="btn">重新加载</button>
+          <button id="save-profile" class="btn primary">保存配置</button>
+        </div>
+        <div class="config-layout">
+          <div id="config-nav" class="config-nav"></div>
+          <div id="config-pane" class="config-pane"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="notice-modal" class="modal center hidden">
+      <div class="notice-card">
+        <div class="notice-icon">(=•ェ•=)</div>
+        <h3>写在前面的小提醒</h3>
+        <p>
+          本插件技术有限～ 如果你要修改「模型提供商」相关的配置，<br />
+          请先在官方主页的 <b>「模型提供商」</b> 里填写完毕，<br />
+          再回到这里从下拉框中选择哦。
+        </p>
+        <button id="notice-close" class="btn primary">知道啦</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script type="module" src="./app.js?v=230"></script>
+  </body>
+</html>
